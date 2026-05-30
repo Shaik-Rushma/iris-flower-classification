@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Iris Flower Classification</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:linear-gradient(to right,#dbeafe,#dcfce7);
+    margin:0;
+    padding:0;
+}
+
+.container{
+    width:500px;
+    margin:auto;
+    margin-top:30px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0px 0px 15px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    color:#1e3a8a;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:20px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.result{
+    margin-top:20px;
+    text-align:center;
+    font-size:22px;
+    color:#166534;
+    font-weight:bold;
+}
+
+.accuracy{
+    text-align:center;
+    margin-top:15px;
+    font-size:20px;
+    color:#dc2626;
+}
+
+.graph{
+    margin-top:30px;
+    text-align:center;
+}
+
+.graph img{
+    width:100%;
+    border-radius:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Iris Flower Classification</h1>
+
+<div class="accuracy">
+Model Accuracy: {{ accuracy }}%
+</div>
+
+<form action="/predict" method="POST">
+
+<input
+type="text"
+name="sepal_length"
+placeholder="Enter Sepal Length"
+required
+>
+
+<input
+type="text"
+name="sepal_width"
+placeholder="Enter Sepal Width"
+required
+>
+
+<input
+type="text"
+name="petal_length"
+placeholder="Enter Petal Length"
+required
+>
+
+<input
+type="text"
+name="petal_width"
+placeholder="Enter Petal Width"
+required
+>
+
+<button type="submit">
+Predict Flower
+</button>
+
+</form>
+
+<div class="result">
+
+{% if prediction_text %}
+
+Predicted Flower Species:
+<br><br>
+{{ prediction_text }}
+
+{% endif %}
+
+</div>
+
+<div class="graph">
+
+<h2>Dataset Graph</h2>
+
+<img src="{{ url_for('static', filename='graph.png') }}">
+
+</div>
+
+</div>
+
+</body>
+
+</html>
